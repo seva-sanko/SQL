@@ -1,0 +1,945 @@
+\documentclass[11pt,a4paper,final]{article} 
+\usepackage[english, russian]{babel}
+\usepackage[final]{pdfpages}
+\usepackage{textcomp,enumitem}
+\usepackage{amsmath,amssymb,cmap,pgfplots,pgfplotstable}
+\usepackage{pdflscape}
+\usepackage{eso-pic}
+\usepackage{graphics}
+%\usepackage{fancyhdr}
+\usepackage{rotating}
+\usepackage{upgreek}
+\usepackage{tipa}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows} % Добавляем эту строку
+\usepackage{amsfonts}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{pgfplots}
+\usepackage{indentfirst}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc} 
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=3cm,bindingo ffset=0cm, 
+]{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage[unicode, pdftex, colorlinks, urlcolor=blue]{hyperref}
+\usepackage{listings} % Для красивого оформления кода
+\usepackage{xcolor}
+\usepackage{cmap}
+\usepackage{amsmath}
+\usepackage{mathabx}
+\usepackage{graphicx} % Для \rotatebox
+\usepackage[pages=some]{background}
+\usepackage[absolute,overlay]{textpos}
+\usepackage{eso-pic}
+%\usepackage{layouts}
+\usepackage{calc}
+
+
+
+
+\usetikzlibrary{arrows,calc,intersections}
+\addto\captionsrussian{\def\refname{}}
+\pgfplotsset{compat=newest}
+\pgfplotsset{compat=1.9}
+\onehalfspacing
+\pagestyle{plain}
+
+
+
+\lstdefinestyle{sqlstyle}{
+	language=SQL,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue}\bfseries,
+	commentstyle=\color{green!50!black}\itshape,
+	stringstyle=\color{red},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	stepnumber=1,
+	numbersep=5pt,
+	backgroundcolor=\color{white},
+	frame=single,
+	rulecolor=\color{black},
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=4,
+	showstringspaces=false,
+	inputencoding=utf8,
+	extendedchars=true,
+	literate=
+	{а}{{\selectfont\char224}}1
+	{б}{{\selectfont\char225}}1
+	{в}{{\selectfont\char226}}1
+	{г}{{\selectfont\char227}}1
+	{д}{{\selectfont\char228}}1
+	{е}{{\selectfont\char229}}1
+	{ё}{{\selectfont\char184}}1
+	{ж}{{\selectfont\char230}}1
+	{з}{{\selectfont\char231}}1
+	{и}{{\selectfont\char232}}1
+	{й}{{\selectfont\char233}}1
+	{к}{{\selectfont\char234}}1
+	{л}{{\selectfont\char235}}1
+	{м}{{\selectfont\char236}}1
+	{н}{{\selectfont\char237}}1
+	{о}{{\selectfont\char238}}1
+	{п}{{\selectfont\char239}}1
+	{р}{{\selectfont\char240}}1
+	{с}{{\selectfont\char241}}1
+	{т}{{\selectfont\char242}}1
+	{у}{{\selectfont\char243}}1
+	{ф}{{\selectfont\char244}}1
+	{х}{{\selectfont\char245}}1
+	{ц}{{\selectfont\char246}}1
+	{ч}{{\selectfont\char247}}1
+	{ш}{{\selectfont\char248}}1
+	{щ}{{\selectfont\char249}}1
+	{ъ}{{\selectfont\char250}}1
+	{ы}{{\selectfont\char251}}1
+	{ь}{{\selectfont\char252}}1
+	{э}{{\selectfont\char253}}1
+	{ю}{{\selectfont\char254}}1
+	{я}{{\selectfont\char255}}1
+	{А}{{\selectfont\char192}}1
+	{Б}{{\selectfont\char193}}1
+	{В}{{\selectfont\char194}}1
+	{Г}{{\selectfont\char195}}1
+	{Д}{{\selectfont\char196}}1
+	{Е}{{\selectfont\char197}}1
+	{Ё}{{\selectfont\char168}}1
+	{Ж}{{\selectfont\char198}}1
+	{З}{{\selectfont\char199}}1
+	{И}{{\selectfont\char200}}1
+	{Й}{{\selectfont\char201}}1
+	{К}{{\selectfont\char202}}1
+	{Л}{{\selectfont\char203}}1
+	{М}{{\selectfont\char204}}1
+	{Н}{{\selectfont\char205}}1
+	{О}{{\selectfont\char206}}1
+	{П}{{\selectfont\char207}}1
+	{Р}{{\selectfont\char208}}1
+	{С}{{\selectfont\char209}}1
+	{Т}{{\selectfont\char210}}1
+	{У}{{\selectfont\char211}}1
+	{Ф}{{\selectfont\char212}}1
+	{Х}{{\selectfont\char213}}1
+	{Ц}{{\selectfont\char214}}1
+	{Ч}{{\selectfont\char215}}1
+	{Ш}{{\selectfont\char216}}1
+	{Щ}{{\selectfont\char217}}1
+	{Ъ}{{\selectfont\char218}}1
+	{Ы}{{\selectfont\char219}}1
+	{Ь}{{\selectfont\char220}}1
+	{Э}{{\selectfont\char221}}1
+	{Ю}{{\selectfont\char222}}1
+	{Я}{{\selectfont\char223}}1
+}
+
+\pagestyle{plain}
+\pagestyle{empty}
+
+\begin{document}
+	%\thispagestyle{empty}
+	\newpage
+	\includepdf[pages={1}, fitpaper=true]{name.pdf}  % Вставляет только 1-ю страницу
+	\clearpage
+	
+	\newpage
+	\section* {Реферат}
+	В отчете представлены результаты выполнения лабораторных работ по расширению функциональности базы данных водных круизов с использованием нереляционных возможностей СУБД MySQL. Были реализованы представления, триггеры, система разграничения прав доступа, хранимые процедуры и функции, а также исследованы транзакции с различными уровнями изоляции. 
+	
+	 В качестве программных средств использовались СУБД MySQL 8.0.31, язык SQL для реализации объектов базы данных и утилита MySQL Workbench для администрирования и тестирования. 
+	
+	Полученные результаты могут быть использованы в реальных системах бронирования круизов для повышения производительности, обеспечения целостности данных и реализации сложной бизнес-логики на стороне сервера базы данных.
+	
+	\newpage
+	\tableofcontents
+	
+	\newpage
+	\section* {Введение}
+	\addcontentsline{toc}{section}{Введение}
+	В отчёте представлены результаты выполнения серии лабораторных работ, направленных на расширение функциональных возможностей базы данных круизной компании. Эта база данных была разработана в рамках предыдущего семестрового курса «Теоретические основы баз данных».
+	
+	В процессе выполнения лабораторных работ были изучены и реализованы в системе управления базами данных (СУБД) MySQL следующие элементы:
+	
+	\begin{itemize}
+		\item представления (views);
+		\item событийная модель (триггеры);
+		\item разграничение прав доступа;
+		\item хранимые процедуры и функции;
+		\item транзакции и уровни изоляции.
+	\end{itemize}
+	
+	Все работы выполнены для предметной области круизной компании, включающей суда, каюты, клиентов, круизы и связанные сущности.
+	
+	\newpage
+	\section {Постановка задачи}
+	В рамках данного курса предусмотрено выполнение пяти лабораторных работ:
+	
+	\begin{enumerate}
+		\item Разработать представление, отображающее статистику по круизам с подсчетом клиентов и кают. Подготовить запрос, использующий данное представление. Убедиться в невозможности изменения представления.
+		
+		\item Разработать триггеры для автоматизации сбора статистической информации о количестве судов каждого типа.
+		
+		\item Организовать разграничение прав доступа для двух пользователей с различными уровнями привилегий.
+		
+		\item Реализовать функцию для форматирования имен и процедуру для добавления клиентов с автоматической обработкой связанных данных.
+		
+		\item Исследовать уровни изоляции транзакций на примере стандарта повторяемого чтения (repeatable read).
+	\end{enumerate}
+	
+	
+	\newpage
+	\section {Представления}
+	\textbf{Формулировка задачи:}
+	Необходимо посчитать количество судов, каждого из типов.
+	\par {
+		Представление создает таблицу 'cruise\_client\_count' с полями данных cruise\_id, cruise\_name и cruise\_date из таблицы Cruise и счтает всех клиентов забронировшихся на каждом круизе из таблицы ClientCruiseCabin по cruise\_id. Результат представлен на Рис. \ref{1:1}.
+	}
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		CREATE VIEW cruise_client_count AS
+		SELECT
+		c.cruise_id,
+		c.cruise_name,
+		c.cruise_date,
+		COUNT(ccc.client_id) AS clients_count
+		FROM
+		Cruise c
+		INNER JOIN ClientCruiseCabin ccc ON c.cruise_id = ccc.cruise_id
+		GROUP BY c.cruise_id;
+	\end{lstlisting}
+	\begin{figure}[h!]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/1.png} 
+		\caption{Таблица вывода представления}
+		\label{1:1}
+	\end{figure}
+	
+	\par Представление используется в следующем запросе на Рис. \ref{1:2}, в котором отображаются круизы с наибольшим числом пассажиров в порядке убывания. Ниже представлен код простого запроса.
+	
+	\newpage
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		SELECT * FROM cruise_client_count;
+		SELECT cruise_name, clients_count
+		FROM cruise_client_count
+		ORDER BY clients_count DESC
+		LIMIT 3;
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/2.png}  
+		\caption{Результат выполнения простого запроса с использованием представления}
+		\label{1:2}
+	\end{figure}
+	
+	\par Пример более сложного запроса содержащего JOIN приведен ниже. Суть запроса в том, чтобы считать процент заполнености каждого круиза, с проверкой деления на 0 и выводить дополнительную информацию о круизе от большего к меньшему. Рис. \ref{1:3} демонстирует результат сложного запроса.
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+			SELECT
+			cc.cruise_name,
+			cc.clients_count,
+			v.vessel_name,
+			ct.cruise_type_name,
+			ROUND((cc.clients_count * 100.0 / v.vessel_capacity), 2) AS occupancy_percent
+			FROM
+			cruise_client_count cc 
+			INNER JOIN Cruise c ON cc.cruise_id = c.cruise_id
+			INNER JOIN Vessel v ON c.vessel_id = v.vessel_id
+			INNER JOIN CruiseType ct ON c.cruise_type_id = ct.cruise_type_id
+			WHERE v.vessel_capacity > 0 
+			ORDER BY cc.clients_count DESC
+			LIMIT 3;
+	\end{lstlisting}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/3.png}  
+		\caption{Результат выполнения сложного запроса с JOIN через представление}
+		\label{1:3}
+	\end{figure}
+	
+	
+	\newpage
+	\section {Триггеры}
+	\textbf{Формулировка задачи:}
+	Необходимо собирать статистику о суднах и типах суднов. Событийная модель должна поддерживать актуальность данных в таблицах со статистикой при изменении данных.
+	\par В листинге создается и заполняется таблица для работы с тригерами. Результат создания таблицы для триггера представлен на Рис. \ref{1:4}. Также триггеры показаны на схеме баз данных ниже.
+	
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		CREATE TABLE IF NOT EXISTS VesselTypeStats (
+		vessel_type_id INT PRIMARY KEY,
+		vessel_type_class VARCHAR(100) NOT NULL,
+		vessels_count INT DEFAULT 0
+		);
+		
+		INSERT INTO VesselTypeStats (vessel_type_id, vessel_type_class, vessels_count)
+		SELECT 
+		vt.vessel_type_id,
+		vt.vessel_type_class,
+		COUNT(v.vessel_id) as vessels_count
+		FROM VesselType vt
+		LEFT JOIN Vessel v ON vt.vessel_type_id = v.vessel_type_id
+		GROUP BY vt.vessel_type_id, vt.vessel_type_class;
+	\end{lstlisting}
+	\begin{figure}[h!]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/4.png} 
+		\caption{Результат создания таблицы триггера}
+		\label{1:4}
+	\end{figure}
+	
+	
+	\textbf{Триггер после вставки судна}
+	\par Триггер \texttt{after\_vessel\_insert} автоматически обновляет статистику количества судов при добавлении нового судна. Если для данного типа судна еще нет записи в статистике, создается новая запись с начальным значением счетчика.
+	
+	\newpage
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		DELIMITER //
+		CREATE TRIGGER after_vessel_insert
+		AFTER INSERT ON Vessel
+		FOR EACH ROW
+		BEGIN
+		UPDATE VesselTypeStats 
+		SET vessels_count = vessels_count + 1
+		WHERE vessel_type_id = NEW.vessel_type_id;
+		
+		IF ROW_COUNT() = 0 THEN
+		INSERT INTO VesselTypeStats (vessel_type_id, vessel_type_class, vessels_count)
+		SELECT NEW.vessel_type_id, vt.vessel_type_class, 1
+		FROM VesselType vt
+		WHERE vt.vessel_type_id = NEW.vessel_type_id;
+		END IF;
+		END//
+		DELIMITER ;
+	\end{lstlisting}
+	
+	\textbf{Триггер после удаления судна}
+	 \par При добавлении нового судна он увеличивает счетчик соответствующего типа. Если тип судна встречается впервые, создается новая запись в таблице статистики с начальным значением 1.
+	
+
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		DELIMITER //
+		CREATE TRIGGER after_vessel_delete
+		AFTER DELETE ON Vessel
+		FOR EACH ROW
+		BEGIN
+		UPDATE VesselTypeStats 
+		SET vessels_count = vessels_count - 1
+		WHERE vessel_type_id = OLD.vessel_type_id;
+		END//		
+		DELIMITER ;
+	\end{lstlisting}
+	
+	\textbf{Триггер после обновления таблицы судна}
+	\par Триггер отслеживает операции удаления судов, уменьшая счетчик для соответствующего типа судна. 
+	
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		DELIMITER //
+		CREATE TRIGGER after_vessel_update
+		AFTER UPDATE ON Vessel
+		FOR EACH ROW
+		BEGIN
+		IF OLD.vessel_type_id != NEW.vessel_type_id THEN
+		UPDATE VesselTypeStats 
+		SET vessels_count = vessels_count - 1
+		WHERE vessel_type_id = OLD.vessel_type_id;
+		
+		UPDATE VesselTypeStats 
+		SET vessels_count = vessels_count + 1
+		WHERE vessel_type_id = NEW.vessel_type_id;
+		
+		IF ROW_COUNT() = 0 THEN
+		INSERT INTO VesselTypeStats (vessel_type_id, vessel_type_class, vessels_count)
+		SELECT NEW.vessel_type_id, vt.vessel_type_class, 1
+		FROM VesselType vt
+		WHERE vt.vessel_type_id = NEW.vessel_type_id;
+		END IF;
+		END IF;
+		END//
+		DELIMITER ;
+	\end{lstlisting}
+	
+	\textbf{Триггер после вставки типа судна}
+	\par При изменении типа судна триггер перераспределяет счетчики между старым и новым типами. Уменьшает счетчик для предыдущего типа и увеличивает для нового, при необходимости создавая запись для нового типа в статистике.
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		DELIMITER //
+		CREATE TRIGGER after_vesseltype_insert
+		AFTER INSERT ON VesselType
+		FOR EACH ROW
+		BEGIN
+		INSERT INTO VesselTypeStats (vessel_type_id, vessel_type_class, vessels_count)
+		VALUES (NEW.vessel_type_id, NEW.vessel_type_class, 0);
+		END//
+		DELIMITER ;
+	\end{lstlisting}
+	
+	\textbf{Триггер перед удалением типа судна}
+	\par При создании нового типа судна автоматически добавляется соответствующая запись в статистику с нулевым значением счетчика.
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		DELIMITER //
+		CREATE TRIGGER before_vesseltype_delete
+		BEFORE DELETE ON VesselType
+		FOR EACH ROW
+		BEGIN
+		DECLARE vessel_count INT;
+		SELECT COUNT(*) INTO vessel_count FROM Vessel WHERE vessel_type_id = OLD.vessel_type_id;
+		
+		IF vessel_count > 0 THEN
+		SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'error';
+		END IF;
+		END//
+		DELIMITER ;
+	\end{lstlisting}
+	
+	\textbf{Триггер после удаления типа судна}
+	\par Выполняет проверку ссылочной целостности перед удалением типа судна. Если найденные суда используют удаляемый тип, генерируется ошибка с соответствующим сообщением, предотвращая нарушение целостности данных.
+	
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:query1]
+		DELIMITER //
+		CREATE TRIGGER after_vesseltype_delete
+		AFTER DELETE ON VesselType
+		FOR EACH ROW
+		BEGIN
+		DELETE FROM VesselTypeStats WHERE vessel_type_id = OLD.vessel_type_id;
+		END//
+		DELIMITER ;
+	\end{lstlisting}
+	
+
+	{Применим один из триггеров для примера, а именно: after\_vesseltype\_delete. должна быть ошибка, так как существует несколько судов этого типа, Рис. \ref{1:6}.} 
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/6.png}  
+		\caption{Результат таблицы после удаления}
+		\label{1:6}
+	\end{figure}
+	
+	{Для разрешения проблемы воспользуемся тригерром after\_vessel\_update, при помощи которого назначим новый тип судна всем суднам, id которых равен 9. Тип судна Мега-лайнер благополучно удален, результат представлен на Рис. \ref{1:5}.} 
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/5.png}  
+		\caption{Результат таблицы после обновления}
+		\label{1:5}
+	\end{figure}
+	
+	Синтаксис и возможности триггеров изучались по официальной документации MySQL \cite{mysql-ref} с применением теоретических основ \cite{cruclub}
+
+\addtocounter{figure}{1}
+\newpage
+\includepdf[
+pages=-,
+landscape,
+fitpaper=true,
+offset=0 0,
+scale=1,
+pagecommand={
+	\thispagestyle{empty}
+	\begin{textblock*}{40cm}(7.5cm,15cm)
+		\centering\rotatebox{90}{\large\textbf{Рис. 7. Схема базы данных на английском языке}}
+	\end{textblock*}
+	\begin{textblock*}{40cm}(8.5cm,20cm)
+		\centering\rotatebox{90}{\large\textbf{\thepage}}
+	\end{textblock*}
+}
+]{Triggers.pdf}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{0.05\textwidth}|>{\raggedright\arraybackslash}p{0.3\textwidth}|>{\raggedright\arraybackslash}p{0.3\textwidth}|}
+	
+	\hline
+	\textbf{№} & \textbf{Действие и результат} \\
+	\hline
+	\endfirsthead 
+	
+	\hline
+	\textbf{№} & \textbf{Действите и результат}   \\
+	\hline
+	\endhead 
+	
+	
+	0 & 
+	\small Начальное состояние смежной таблицы \newline
+	\includegraphics[width=0.7\linewidth]{24.png}
+	\\
+	\hline
+	
+	1 & 
+	\small Добавим в расписание запись INSERT INTO Vessel (vessel\_name, vessel\_capacity, vessel\_type\_id, vessel\_cabins\_count) 
+	VALUES ('Test Ship 1', 2000, 1, 50); \newline
+	\includegraphics[width=0.7\linewidth]{25.png}
+	\\
+	\hline
+	
+	2 & 
+	\small Изменим в добавленной записиUPDATE Vessel SET vessel\_type\_id = 2 WHERE vessel\_id = 5; \newline
+	\includegraphics[width=0.7\linewidth]{27.png}
+	\\
+	\hline
+	
+	3 & 
+	\small Теперь удалим запись: delete from Vessel where vessel\_id = 5; \newline
+	\includegraphics[width=0.7\linewidth]{26.png}
+	\\
+	\hline
+	
+	4 & 
+	\small Добавим новый тип судна  INSERT INTO VesselType (vessel\_type\_id, vessel\_type\_class) VALUES (666, 'Empty Test Type'); \newline
+	\includegraphics[width=0.7\linewidth]{28.png}
+	\\
+	\hline
+	
+	5 & 
+	\small Пытаемся удалить тип 666 : DELETE FROM VesselType WHERE vessel\_type\_id = 666; \newline
+	\includegraphics[width=0.7\linewidth]{29.png}
+	\\
+	\hline
+	
+	6 & 
+	\small Теперь удаляем тип 666: DELETE FROM VesselType WHERE vessel\_type\_id = 666; \newline
+	\includegraphics[width=0.7\linewidth]{30.png}
+	\\
+	\hline
+	\caption{Перечень тестовых примеров}
+\end{longtable}
+	
+	\newpage	
+	\section{Права пользователей}
+	
+	\textbf{Формулировка задачи:}
+	Создать двух пользователей и от их имени выполнить параллельные транзакции. Показать наличие или отсутствие аномалии "Грязное чтение" при уровне изоляции READ UNCOMMITTED.
+	
+	Пользователь \textbf{cruise\_viewer} наделен правами только SELECT к представлению \newline \textbf{cruise\_client\_count}, что соответствует роли менеджера, которому необходим доступ к статистике по клиентам без возможности изменения основных данных. Данное ограничение обеспечивает защиту от случайного изменения данных. Пользователь \textbf{cruise\_admin} обладает полными правами (SELECT, INSERT, UPDATE, DELETE) на таблицы Vessel, Cruise, ClientCruiseCabin, Client и SELECT на представление \textbf{cruise\_client\_count}, что соответствует роли администратора системы, отвечающего за полноценное управление данными.
+	
+	\par {
+		Была выбрана аномалия "Грязное чтение" (Dirty Read) и уровень изоляции READ UNCOMMITTED. Ниже приведен код создания пользователей.
+	}
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:isolation_prep]
+	CREATE USER 'cruise_user1'@'localhost' IDENTIFIED BY 'user1';
+	CREATE USER 'cruise_user2'@'localhost' IDENTIFIED BY 'user2';
+	GRANT SELECT, UPDATE ON my_cruise_db.Vessel TO 'cruise_user1'@'localhost';
+	GRANT SELECT, UPDATE ON my_cruise_db.Vessel TO 'cruise_user2'@'localhost';
+	\end{lstlisting}
+	
+	\vspace{1cm}
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}[b]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{/Users/Seva/Polytech/SQL/2 сем/7.png}
+			\caption{Сессия User1 (читатель)}
+			\label{fig:user1_session}
+		\end{minipage}
+		\hfill
+		\begin{minipage}[b]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{/Users/Seva/Polytech/SQL/2 сем/8.png}
+			\caption{Сессия User2 (изменитель)}
+			\label{fig:user2_session}
+		\end{minipage}
+	\end{figure}
+	
+	\par В Таблице \ref{table:isolation} представлен пошаговый эксперимент по демонстрации аномалии "Грязное чтение".
+	
+	\begin{table}[H]
+	\centering
+	\begin{tabular}{|p{1cm}|p{8cm}|p{8cm}|}
+		\hline
+		\textbf{ШАГ} & \textbf{cruise\_user1} & \textbf{cruise\_user2} \\
+		\hline
+		1 & \texttt{SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;} &   \\
+		& \texttt{START TRANSACTION;} & \\
+		\hline
+		2 & & \texttt{SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;}  \\
+		&  & \texttt{START TRANSACTION;}\\
+		\hline
+		3 & \texttt{SELECT vessel\_name, vessel\_capacity FROM Vessel WHERE vessel\_id = 999;} &  \\
+		& \textbf{Результат:} Dirty Read Test Ship, \textbf{2000} & \\
+		\hline
+		4 & & \texttt{UPDATE Vessel SET vessel\_capacity = 3500 WHERE vessel\_id = 999;} \\
+		& & \textbf{Результат:} Dirty Read Test Ship, \textbf{3500} \\
+		\hline
+		5 & \texttt{SELECT vessel\_name, vessel\_capacity FROM Vessel WHERE vessel\_id = 999;} &  \\
+		& \textbf{Результат:} Dirty Read Test Ship, \textbf{3500} & \\
+		\hline
+		6 &  & \texttt{ROLLBACK;} \\
+		&  & \textbf{Результат:} Dirty Read Test Ship, \textbf{2000} \\
+		\hline
+		7 & \texttt{SELECT vessel\_name, vessel\_capacity FROM Vessel WHERE vessel\_id = 999;} &  \\
+		& \textbf{Результат:} Dirty Read Test Ship, \textbf{2000} &  \\
+		\hline
+		8 &  & \texttt{COMMIT;} \\
+		&  & \textbf{Результат:} Dirty Read Test Ship, \textbf{2000} \\
+		\hline
+		9 & \texttt{COMMIT;} &  \\
+		& \textbf{Результат:} Dirty Read Test Ship, \textbf{2000} &  \\
+		\hline
+	\end{tabular}
+		\caption{Демонстрация аномалии "Грязное чтение" при READ UNCOMMITTED}
+		\label{table:isolation}
+\end{table}
+
+\par Из таблицы видно, что на шаге 3 user1 просматривает судно с id = 999 и значение равно 2000. На шаге 4 user2 выполнил изменения для этого судна и получил эксклюзивную блокировку. Изменения записаны в буфер транзакции, но данные не изменились глобально, так как не было команды \texttt{COMMIT;}. Для user2 значение 3500, но такое значение существует только для него и не существует для других пользователей. Однако на шаге 5 user1 прочитал измененные данные, что является аномалией, то-есть произошло "Грязное чтение". Теперь у userl значение тоже
+3500. После на шаге 6 user2 делает \texttt{ROLLBACK;} и все изменения исчезают и на шаге 7 user1 увидит реальные данные таблицы. При \texttt(READ UNCOMMITTED) СУБД разрешает читать данные из буфера транзакций.
+	
+	\par На Рис. \ref{fig:user1_session} и Рис. \ref{fig:user2_session} показан практический результат выполнения эксперимента. User1 видит значение 3500, которое никогда не было закоммичено в базу данных.
+		
+	
+	\newpage
+	\section{Функции и процедуры}
+	\textbf{Функция}
+	
+	\textbf{Формулировка задачи:}
+	Реализовать функцию, принимающую в качестве аргументов фамилию, имя и отчество и возвращающую строку формата <<Фамилия И. О. >>. 
+	\par Для этого была создана новая таблица сотрудников Employee, в которой хранится имя, фамилия, отчество, должность и дата, начиная с которой сотрудник приступил к должности.
+
+	\begin{lstlisting}[style=sqlstyle, label=sql:u]
+CREATE TABLE IF NOT EXISTS Employee (
+employee_id INT AUTO_INCREMENT PRIMARY KEY,
+last_name VARCHAR(50) NOT NULL,  
+first_name VARCHAR(50) NOT NULL,     
+patronymic VARCHAR(50),            
+position VARCHAR(100),          
+hire_date DATE
+);
+	\end{lstlisting}
+	
+	Для этой таблицы реализована функция format\_name, код которой представлен в листинге \ref{sql:users2} Приложения А, демонстрирущая автоматическое форматирование ФИО сотрудников в стандартизированный вид "Фамилия И.О." с корректной обработкой случаев как наличия, так и отсутствия отчества.
+
+	
+	Результат использование функции показан на Рис. \ref{5:0}. Показаны случаи некорректного испоьзования функции.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/11.png} 
+		\caption{Результат использования функции}
+		\label{5:0}
+	\end{figure}
+	
+	\textbf{Процедура}
+	
+	\textbf{Формулировка задачи:} Реализовать процедуру, работающую с таблицами \texttt{TourOperator} и \texttt{TravelAgency}. Процедура принимает 2 параметра: название туроператора и название турфирмы. При отсутствии турфирмы в таблице \texttt{TravelAgency} - добавляет новую с переданным названием. При отсутствии туроператора в таблице \texttt{TourOperator} - добавляет нового с переданным названием и связывает с турфирмой через \texttt{agency\_id}. При наличии туроператора - обновляет связь с турфирмой путем установки \texttt{agency\_id}.
+	
+	Реализация хранимых процедур выполнена в соответствии с руководством MySQL \cite{mysql-ref} и практическими подходами к программированию БД \cite{sys}. Код реализации процедуоы представлен в листинге \ref{sql:r} Приложения Б.
+	
+	\newpage
+	Запрос для новой тупфирмы и нового туроператора:
+	
+	$CALL LinkOperatorToAgency('TestOp1', 'TestAgency1');$
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/23.png} 
+		\caption{Создание новой турфирмы и нового туроператора}
+		\label{5:1}
+	\end{figure}
+	
+		Запрос для обновления существующих турфирмы и туроператора:
+		
+	$CALL LinkOperatorToAgency('TestOp1', 'TestAgency1');$
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/21.png} 
+		\caption{Обновление существующих турфирмы и туроператора}
+		\label{5:2}
+	\end{figure}
+	
+		Запрос для связи нового туроператора с существующей турфирмой:
+		
+	$CALL LinkOperatorToAgency('TestOp1', 'TestAgency2');$
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/20.png} 
+		\caption{Связь нового туроператора с существующей турфирмой}
+		\label{5:3}
+	\end{figure}
+	
+			Запрос для связи нового туроператора с существующей турфирмой:
+			
+	$CALL LinkOperatorToAgency('TestOp2', 'TestAgency2');$
+	
+		\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/22.png} 
+		\caption{Связь существующего туроператора с новой турфирмой}
+		\label{5:4}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/14.png} 
+		\caption{Турфирмы}
+		\label{5:5}
+	\end{figure}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/15.png} 
+		\caption{Туроператоры}
+		\label{5:6}
+	\end{figure}
+	
+	\par Процедура успешно создает новые записи при их отсутствии в базе данных. При повторном вызове с существующими данными процедура находит записи и устанавливает связи. Один туроператор может быть связан только с одной турфирмой (отношение "многие к одному") и одна турфирма может работать с несколькими туроператорами (турфирма "Sea Travel" связана с двумя операторами). Все связи корректно устанавливаются через поле \texttt{agency\_id} в таблице \texttt{TourOperator}. Наглядное представление в виде блок схемы представлено на Рис. \ref{fig:proc-flowchart}.
+ 
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=1.5cm]
+		% Стили блоков
+		\tikzset{
+			startstop/.style={rectangle, rounded corners, minimum width=2.8cm, minimum height=1cm, text centered, draw=black, fill=red!30, font=\footnotesize},
+			process/.style={rectangle, minimum width=2.8cm, minimum height=1cm, text centered, draw=black, fill=orange!30, font=\footnotesize, text width=2.5cm, align=center},
+			decision/.style={diamond, minimum width=2cm, minimum height=1.4cm, text centered, draw=black, fill=green!30, font=\scriptsize, text width=1.8cm, align=center},
+			io/.style={rectangle, minimum width=2.8cm, minimum height=1cm, text centered, draw=black, fill=blue!30, font=\footnotesize, text width=2.5cm, align=center},
+			arrow/.style={thick,->,>=stealth}
+		}
+		
+		% Блоки с увеличенными расстояниями
+		\node (start) [startstop] {Начало};
+		\node (in) [io, below of=start, yshift=-0.3cm] {Вход: operator\_name, agency\_name};
+		\node (checkAgency) [decision, below of=in, yshift=-1.5cm] {\shortstack{Турфирма\\существует?}};
+		\node (createAgency) [process, right of=checkAgency, xshift=3cm] {\shortstack{Создать\\турфирму}};
+		\node (checkOperator) [decision, below of=checkAgency, yshift=-2cm] {\shortstack{Туроператор\\существует?}};
+		\node (createOperator) [process,below of=checkOperator, yshift=-1.5cm] {\shortstack{Создать\\оператора}};
+		\node (updateOperator) [process, left of=checkOperator, xshift=-3cm] {\shortstack{Обновить\\связь}};
+		\node (determineMessage) [process, below of=createOperator, yshift=-1.5cm] {\shortstack{Определить\\результат}};
+		\node (returnResult) [io, below of=determineMessage, yshift=-0.3cm] {\shortstack{Вернуть\\результат}};
+		\node (stop) [startstop, below of=returnResult, yshift=-0.3cm] {Конец};
+		
+		% Стрелки
+		\draw [arrow] (start) -- (in);
+		\draw [arrow] (in) -- (checkAgency);
+		\draw [arrow] (checkAgency) -- node[above, font=\tiny] {Нет} (createAgency);
+		\draw [arrow] (createAgency) |- (checkOperator);
+		\draw [arrow] (checkAgency) -- node[left] {Да} (checkOperator);
+		\draw [arrow] (checkOperator) -- node[left, font=\tiny] {Нет} (createOperator);
+		\draw [arrow] (checkOperator) -- node[above, font=\tiny] {Да} (updateOperator);
+		\draw [arrow] (createOperator) -- (determineMessage);
+		\draw [arrow] (updateOperator) |- (determineMessage);
+		\draw [arrow] (determineMessage) -- (returnResult);
+		\draw [arrow] (returnResult) -- (stop);
+	\end{tikzpicture}
+	\caption{Блок-схема процедуры LinkOperatorToAgency}
+	\label{fig:proc-flowchart}
+\end{figure}
+	
+	
+		\newpage
+	\section{Транзакции}
+	
+	\textbf{Формулировка задачи:}
+	Создать двух пользователей с различными уровнями доступа. Первый пользователь может только просматривать представление, второй может управлять всеми таблицами, задействованными в представлении. Первый пользователь должен видеть все изменения, которые вносит второй.
+	
+	\par {
+		Были созданы два пользователя: \texttt{cruise\_viewer} (только чтение) и \texttt{cruise\_admin} (полные права). На ниже представлен код создания пользователей и назначения прав.
+	}
+	
+	\begin{lstlisting}[style=sqlstyle, label=sql:users]
+		CREATE USER 'cruise_viewer'@'localhost' IDENTIFIED BY 'view';
+		
+		CREATE USER 'cruise_admin'@'localhost' IDENTIFIED BY 'admin';
+		
+		GRANT SELECT ON my_cruise_db.cruise_client_count TO 'cruise_viewer'@'localhost';
+		
+		GRANT SELECT, INSERT, UPDATE, DELETE ON my_cruise_db.Vessel TO 'cruise_admin'@'localhost';
+		GRANT SELECT, INSERT, UPDATE, DELETE ON my_cruise_db.Cruise TO 'cruise_admin'@'localhost';
+		GRANT SELECT, INSERT, UPDATE, DELETE ON my_cruise_db.СlientCruiseCabin TO 'cruise_admin'@'localhost';
+		GRANT SELECT, INSERT, UPDATE, DELETE ON my_cruise_db.Client TO 'cruise_admin'@'localhost';
+		GRANT SELECT ON my_cruise_db.cruise_client_count TO 'cruise_admin'@'localhost';
+		
+		FLUSH PRIVILEGES;
+	\end{lstlisting}
+	
+	
+	\par На Рис. \ref{4:1} представлена проверка прав доступа. Пользователь \texttt{cruise\_viewer} успешно выполняет SELECT из представления, но получает ошибку при попытке доступа к базовым таблицам.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/9.png}  
+		\caption{Проверка прав доступа cruise\_viewer}
+		\label{4:1}
+	\end{figure}
+	
+	\par На Рис. \ref{4:2} показано, что пользователь \texttt{cruise\_admin} имеет полный доступ ко всем таблицам и может выполнять любые операции.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/10.png} 
+		\caption{Проверка прав доступа cruise\_admin}
+		\label{4:2}
+	\end{figure}
+	
+	\par Демонстрация того, что \texttt{cruise\_viewer} видит изменения, вносимые \texttt{cruise\_admin}, представлена в Таблице \ref{table:changes}.
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|p{2cm}|p{6cm}|p{6cm}|}
+			\hline
+			\textbf{ШАГ} & \textbf{cruise\_admin} & \textbf{cruise\_viewer} \\
+			\hline
+			1 & \texttt{SELECT COUNT(*) FROM cruise\_client\_count WHERE cruise\_id=3001;} & \texttt{SELECT COUNT(*) FROM cruise\_client\_count WHERE cruise\_id=3001;} \\
+			& \textbf{Результат:} 2 клиента & \textbf{Результат:} 2 клиента \\
+			\hline
+			2 & \texttt{INSERT INTO СlientCruiseCabin VALUES (3001,5,6); COMMIT;} &  \\
+			\hline
+			3 &  & \texttt{SELECT COUNT(*) FROM cruise\_client\_count WHERE cruise\_id=3001;} \\
+			&  & \textbf{Результат:} 3 клиента  \\
+			\hline
+			4 & \texttt{DELETE FROM СlientCruiseCabin WHERE client\_id=1; COMMIT;} &  \\
+			\hline
+			5 &  & \texttt{SELECT COUNT(*) FROM cruise\_client\_count WHERE cruise\_id=3001;} \\
+			&  & \textbf{Результат:} 2 клиента  \\
+			\hline
+		\end{tabular}
+		\caption{Демонстрация видимости изменений между пользователями}
+		\label{table:changes}
+	\end{table}
+	
+	
+	\newpage
+	\section* {Заключение}
+	\addcontentsline{toc}{section}{Заключение}
+	В ходе выполнения курсовой работы были успешно реализованы и исследованы нереляционные возможности СУБД MySQL на примере базы данных бронирования водных круизов. 
+	
+	В работе №1 «Представления» создано представление cruise\_client\_count, которое объеденяет данные о количестве клиентов по круизам. Представление было использовано в простых и сложных запросах с операциями JOIN.
+	
+	В работе №2 «Триггеры» разработана комплексная система из шести триггеров, автоматически поддерживающих актуальность статистики по типам судов. Триггеры охватывают операции INSERT, UPDATE и DELETE для таблиц Vessel и VesselType, обеспечивая целостность данных и автоматический пересчет счетчиков.
+	
+	В работе №3 «Права пользователей» реализована система разграничения доступа для двух ролей: cruise\_viewer с правами только на чтение представления и cruise\_admin с полными правами на управление основными таблицами. 
+	
+	В работе №4 «Функции и процедуры» создана функция format\_name для стандартизации формата ФИО и процедура LinkOperatorToAgency для управления связями между туроператорами и турфирмами. Процедура демонстрирует интеллектуальную обработку различных сценариев данных с информативным возвратом результатов.
+	
+	В работе №5 «Транзакции» исследован уровень изоляции READ UNCOMMITTED и подтверждено наличие аномалии «грязного чтения». Разработан сценарий из 9 шагов, наглядно демонстрирующий проблему чтения незафиксированных данных.
+	
+	 Работа выполнялась на устройстве MacBook Pro с чипом Apple M1 и памятью 16ГБ. В качестве программных средств использовались язык SQL для реализации объектов базы данных и средства администрирования MySQL с использованием диалекта MySQL Workbench 8.0.31. Количественные характеристики результатов включают: 1 представление, 6 триггеров, 2 пользователя с различными правами, 1 функцию и 1 процедуру, 5 тестовых сценариев для транзакций.
+	
+	Все поставленные задачи выполнены в полном объеме.
+	
+	\newpage
+	\section* {Список использованных источников}
+	\addcontentsline{toc}{section}{Список использованных источников}
+	\begin{thebibliography}{9}
+		
+		\bibitem{sys}
+		Takahashi M., Azuma S., Trend C. L. The manga guide to databases. – No Starch Press, 2009. \\
+		\href {https://oberstar.eu.org/share/Documents/The-Manga-guide-to-databases.pdf}{https://oberstar.eu.org/share/Documents/The-Manga-guide-to-databases.pdf}
+		
+		\bibitem{mysql-ref}
+		MySQL 8.0 Reference Manual. – Oracle Corporation, 2024. \\
+		\href{https://dev.mysql.com/doc/refman/8.0/en/}{https://dev.mysql.com/doc/refman/8.0/en/}
+		
+		\bibitem{cruclub}
+		Попов С. Г. Лекции по предмету «Теоретические основы баз данных». / Сергей Геннадьевич Попов. — СПбПУ, 2025. — Текст: электронный.(Дата обращения: 13.05.2025)
+		
+	\end{thebibliography}
+	
+	\newpage
+	\section* {Приложение А. Исходный текст функции}
+	\addcontentsline{toc}{section}{Приложение А. Исходный текст функции}
+	\begin{lstlisting}[style=sqlstyle, label=sql:users2]
+		DELIMITER //
+		
+		CREATE FUNCTION format_name(
+		last_name VARCHAR(50), 
+		first_name VARCHAR(50),    
+		patronymic VARCHAR(50)      
+		)
+		RETURNS VARCHAR(100)
+		DETERMINISTIC
+		READS SQL DATA
+		BEGIN
+		DECLARE formatted_name VARCHAR(100);
+		
+		IF patronymic IS NOT NULL AND patronymic != '' THEN
+		SET formatted_name = CONCAT(last_name, ' ', LEFT(first_name, 1), '.', LEFT(patronymic, 1), '.');
+		ELSE
+		SET formatted_name = CONCAT(last_name, ' ', LEFT(first_name, 1), '.');
+		END IF;
+		
+		RETURN formatted_name;
+		END //
+		
+		DELIMITER ;
+	\end{lstlisting}
+	
+	\newpage
+	\section* {Приложение Б. Исходный текст процедуры}
+	\addcontentsline{toc}{section}{Приложение Б. Исходный текст процедуры}
+	\begin{lstlisting}[style=sqlstyle, label=sql:r]
+		DELIMITER //
+		
+		CREATE PROCEDURE LinkOperatorToAgency(
+		IN operator_name VARCHAR(100),
+		IN agency_name VARCHAR(100)
+		)
+		BEGIN
+		DECLARE operator_id INT DEFAULT NULL;
+		DECLARE agency_id INT DEFAULT NULL;
+		DECLARE agency_created BOOL DEFAULT FALSE;
+		DECLARE operator_created BOOL DEFAULT FALSE;
+		DECLARE message VARCHAR(200);
+		
+		SELECT agency_id INTO agency_id 
+		FROM TravelAgency 
+		WHERE agency_name = agency_name
+		LIMIT 1;
+		
+		IF agency_id IS NULL THEN
+		INSERT INTO TravelAgency (agency_name) 
+		VALUES (agency_name);
+		SET agency_id = LAST_INSERT_ID();
+		SET agency_created = TRUE;
+		END IF;
+		
+		SELECT tour_operator_id INTO operator_id 
+		FROM TourOperator 
+		WHERE tour_operator_name = operator_name;
+		
+		IF operator_id IS NULL THEN
+		INSERT INTO TourOperator (tour_operator_name, agency_id) 
+		VALUES (operator_name, agency_id);
+		SET operator_id = LAST_INSERT_ID();
+		SET operator_created = TRUE;
+		ELSE
+		UPDATE TourOperator 
+		SET agency_id = agency_id 
+		WHERE tour_operator_id = operator_id;
+		END IF;
+		
+		IF agency_created AND operator_created THEN
+		SET message = CONCAT('Созданы: новая турфирма "', agency_name, '" и новый туроператор "', operator_name, '". Связь установлена.');
+		ELSEIF agency_created AND NOT operator_created THEN
+		SET message = CONCAT('Создана новая турфирма "', agency_name, '". Существующий туроператор "', operator_name, '" связан с ней.');
+		ELSEIF NOT agency_created AND operator_created THEN
+		SET message = CONCAT('Создан новый туроператор "', operator_name, '". Связан с существующей турфирмой "', agency_name, '".');
+		ELSE
+		SET message = CONCAT('Туроператор "', operator_name, '" и турфирма "', agency_name, '" уже существуют. Связь обновлена.');
+		END IF;
+		
+		SELECT 
+		operator_id as tour_operator_id,
+		agency_id as travel_agency_id,
+		message as result_message;
+		
+		END //
+		
+		DELIMITER ;
+	\end{lstlisting}
+	
+\end{document}

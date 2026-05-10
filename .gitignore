@@ -1,0 +1,6 @@
+.DS_Store
+*.bkp
+.$*.bkp
+*.db
+__pycache__/
+*.py[cod]
