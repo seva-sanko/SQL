@@ -215,7 +215,7 @@
 	\end{lstlisting}
 	\begin{figure}[h!]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/1.png} 
+		\includegraphics[width=1\textwidth]{img/1.png} 
 		\caption{Таблица вывода представления}
 		\label{1:1}
 	\end{figure}
@@ -233,7 +233,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/2.png}  
+		\includegraphics[width=1\textwidth]{img/2.png}  
 		\caption{Результат выполнения простого запроса с использованием представления}
 		\label{1:2}
 	\end{figure}
@@ -259,7 +259,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/3.png}  
+		\includegraphics[width=1\textwidth]{img/3.png}  
 		\caption{Результат выполнения сложного запроса с JOIN через представление}
 		\label{1:3}
 	\end{figure}
@@ -290,7 +290,7 @@
 	\end{lstlisting}
 	\begin{figure}[h!]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/4.png} 
+		\includegraphics[width=1\textwidth]{img/4.png} 
 		\caption{Результат создания таблицы триггера}
 		\label{1:4}
 	\end{figure}
@@ -422,7 +422,7 @@
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/6.png}  
+		\includegraphics[width=1\textwidth]{img/6.png}  
 		\caption{Результат таблицы после удаления}
 		\label{1:6}
 	\end{figure}
@@ -431,7 +431,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/5.png}  
+		\includegraphics[width=1\textwidth]{img/5.png}  
 		\caption{Результат таблицы после обновления}
 		\label{1:5}
 	\end{figure}
@@ -472,44 +472,44 @@ pagecommand={
 	
 	0 & 
 	\small Начальное состояние смежной таблицы \newline
-	\includegraphics[width=0.7\linewidth]{24.png}
+	\includegraphics[width=0.7\linewidth]{img/24.png}
 	\\
 	\hline
 	
 	1 & 
 	\small Добавим в расписание запись INSERT INTO Vessel (vessel\_name, vessel\_capacity, vessel\_type\_id, vessel\_cabins\_count) 
 	VALUES ('Test Ship 1', 2000, 1, 50); \newline
-	\includegraphics[width=0.7\linewidth]{25.png}
+	\includegraphics[width=0.7\linewidth]{img/25.png}
 	\\
 	\hline
 	
 	2 & 
 	\small Изменим в добавленной записиUPDATE Vessel SET vessel\_type\_id = 2 WHERE vessel\_id = 5; \newline
-	\includegraphics[width=0.7\linewidth]{27.png}
+	\includegraphics[width=0.7\linewidth]{img/27.png}
 	\\
 	\hline
 	
 	3 & 
 	\small Теперь удалим запись: delete from Vessel where vessel\_id = 5; \newline
-	\includegraphics[width=0.7\linewidth]{26.png}
+	\includegraphics[width=0.7\linewidth]{img/26.png}
 	\\
 	\hline
 	
 	4 & 
 	\small Добавим новый тип судна  INSERT INTO VesselType (vessel\_type\_id, vessel\_type\_class) VALUES (666, 'Empty Test Type'); \newline
-	\includegraphics[width=0.7\linewidth]{28.png}
+	\includegraphics[width=0.7\linewidth]{img/28.png}
 	\\
 	\hline
 	
 	5 & 
 	\small Пытаемся удалить тип 666 : DELETE FROM VesselType WHERE vessel\_type\_id = 666; \newline
-	\includegraphics[width=0.7\linewidth]{29.png}
+	\includegraphics[width=0.7\linewidth]{img/29.png}
 	\\
 	\hline
 	
 	6 & 
 	\small Теперь удаляем тип 666: DELETE FROM VesselType WHERE vessel\_type\_id = 666; \newline
-	\includegraphics[width=0.7\linewidth]{30.png}
+	\includegraphics[width=0.7\linewidth]{img/30.png}
 	\\
 	\hline
 	\caption{Перечень тестовых примеров}
@@ -539,14 +539,14 @@ pagecommand={
 		\centering
 		\begin{minipage}[b]{0.48\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{/Users/Seva/Polytech/SQL/2 сем/7.png}
+			\includegraphics[width=\textwidth]{img/7.png}
 			\caption{Сессия User1 (читатель)}
 			\label{fig:user1_session}
 		\end{minipage}
 		\hfill
 		\begin{minipage}[b]{0.48\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{/Users/Seva/Polytech/SQL/2 сем/8.png}
+			\includegraphics[width=\textwidth]{img/8.png}
 			\caption{Сессия User2 (изменитель)}
 			\label{fig:user2_session}
 		\end{minipage}
@@ -624,7 +624,7 @@ hire_date DATE
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/11.png} 
+		\includegraphics[width=1\textwidth]{img/11.png} 
 		\caption{Результат использования функции}
 		\label{5:0}
 	\end{figure}
@@ -642,7 +642,7 @@ hire_date DATE
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/23.png} 
+		\includegraphics[width=1\textwidth]{img/23.png} 
 		\caption{Создание новой турфирмы и нового туроператора}
 		\label{5:1}
 	\end{figure}
@@ -653,7 +653,7 @@ hire_date DATE
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/21.png} 
+		\includegraphics[width=1\textwidth]{img/21.png} 
 		\caption{Обновление существующих турфирмы и туроператора}
 		\label{5:2}
 	\end{figure}
@@ -664,7 +664,7 @@ hire_date DATE
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/20.png} 
+		\includegraphics[width=1\textwidth]{img/20.png} 
 		\caption{Связь нового туроператора с существующей турфирмой}
 		\label{5:3}
 	\end{figure}
@@ -675,14 +675,14 @@ hire_date DATE
 	
 		\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/22.png} 
+		\includegraphics[width=1\textwidth]{img/22.png} 
 		\caption{Связь существующего туроператора с новой турфирмой}
 		\label{5:4}
 	\end{figure}
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/14.png} 
+		\includegraphics[width=1\textwidth]{img/14.png} 
 		\caption{Турфирмы}
 		\label{5:5}
 	\end{figure}
@@ -690,7 +690,7 @@ hire_date DATE
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/15.png} 
+		\includegraphics[width=1\textwidth]{img/15.png} 
 		\caption{Туроператоры}
 		\label{5:6}
 	\end{figure}
@@ -771,7 +771,7 @@ hire_date DATE
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/9.png}  
+		\includegraphics[width=1\textwidth]{img/9.png}  
 		\caption{Проверка прав доступа cruise\_viewer}
 		\label{4:1}
 	\end{figure}
@@ -780,7 +780,7 @@ hire_date DATE
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=1\textwidth]{/Users/Seva/Polytech/SQL/2 сем/10.png} 
+		\includegraphics[width=1\textwidth]{img/10.png} 
 		\caption{Проверка прав доступа cruise\_admin}
 		\label{4:2}
 	\end{figure}
